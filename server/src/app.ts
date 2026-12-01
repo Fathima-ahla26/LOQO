@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import quotationRouter from "./routes/quotation.routes";
 import { errorHandler, notFoundHandler } from "./middleware/error.middleware";
+import contactRouter from "./routes/contact.routes";
 
 const app = express();
 
@@ -20,7 +21,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/quotations", quotationRouter);
-
+app.use("/api/contact", contactRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
 

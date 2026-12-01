@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from "react";
+import QuotationForm from "./components/QuotationForm"; 
+import ContactForm from "./components/ContactForm";
 
 type Service = {
   title: string;
