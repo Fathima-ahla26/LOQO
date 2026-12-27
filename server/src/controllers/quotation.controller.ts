@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import { z } from "zod";
 import { BUDGET_RANGES, PROJECT_TYPES, Quotation } from "../models/quotation.model";
+import { sendInquiryNotification } from "../config/mailer";
 
 const quotationInputSchema = z.object({
   name: z.string().trim().min(2, "Name must contain at least 2 characters.").max(100),
@@ -29,6 +30,23 @@ export async function createQuotation(
     }
 
     const quotation = await Quotation.create(parsed.data);
+    try {
+  await sendInquiryNotification(
+    `New Quotation Request - ${quotation.name}`,
+    `Name: ${quotation.name}
+Email: ${quotation.email}
+Phone: ${quotation.phone || "Not provided"}
+Project Type: ${quotation.projectType}
+Budget: ${quotation.budgetRange || "Not specified"}
+
+Project Details:
+${quotation.projectDetails}
+
+Submitted: ${quotation.createdAt}`
+  );
+} catch (emailError) {
+  console.error("Quotation notification email failed:", emailError);
+}
 
     res.status(201).json({
       success: true,

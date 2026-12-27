@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from "react";
-import QuotationForm from "./components/QuotationForm"; 
+import { useState } from "react";
+import QuotationForm from "./components/QuotationForm";
 import ContactForm from "./components/ContactForm";
 
 type Service = {
@@ -210,16 +210,6 @@ function ProjectCard({ project }: { project: Project }) {
 
 function App() {
   const [openQuestion, setOpenQuestion] = useState<number | null>(0);
-
-  function handleQuotationSubmit(
-    event: FormEvent<HTMLFormElement>
-  ) {
-    event.preventDefault();
-
-    alert(
-      "Thank you for your enquiry! The form is currently a demo. We will connect it to the LOQO backend and database next."
-    );
-  }
 
   return (
     <div className="min-h-screen overflow-hidden bg-[#0b0f19] text-white">
@@ -528,89 +518,7 @@ function App() {
               </p>
             </div>
 
-            <form
-              className="quotation-form"
-              onSubmit={handleQuotationSubmit}
-            >
-              <div className="form-grid">
-                <label className="form-field">
-                  <span>Name <b>*</b></span>
-                  <input
-                    type="text"
-                    name="name"
-                    placeholder="Your full name"
-                    required
-                  />
-                </label>
-
-                <label className="form-field">
-                  <span>Email <b>*</b></span>
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="you@example.com"
-                    required
-                  />
-                </label>
-
-                <label className="form-field">
-                  <span>Phone</span>
-                  <input
-                    type="tel"
-                    name="phone"
-                    placeholder="+94 XX XXX XXXX"
-                  />
-                </label>
-
-                <label className="form-field">
-                  <span>Project Type <b>*</b></span>
-                  <select name="projectType" required defaultValue="">
-                    <option value="" disabled>
-                      Select project type
-                    </option>
-                    <option>Web Development</option>
-                    <option>Custom Software</option>
-                    <option>Mobile Applications</option>
-                    <option>POS & Business Systems</option>
-                    <option>UI/UX Design</option>
-                    <option>Other</option>
-                  </select>
-                </label>
-
-                <label className="form-field full-width">
-                  <span>Budget Range</span>
-                  <select name="budget" defaultValue="">
-                    <option value="">
-                      Select budget range (optional)
-                    </option>
-                    <option>Under LKR 50,000</option>
-                    <option>LKR 50,000 - 150,000</option>
-                    <option>LKR 150,000 - 500,000</option>
-                    <option>Above LKR 500,000</option>
-                    <option>Not sure yet</option>
-                  </select>
-                </label>
-
-                <label className="form-field full-width">
-                  <span>Project Details <b>*</b></span>
-                  <textarea
-                    name="details"
-                    rows={6}
-                    placeholder="Describe your project requirements, timeline, and any specific features you need..."
-                    required
-                  />
-                </label>
-              </div>
-
-              <button type="submit" className="button-primary form-submit">
-                Request Quotation <span>↗</span>
-              </button>
-
-              <p className="form-note">
-                Your project details will help us understand
-                your requirements before we get in touch.
-              </p>
-            </form>
+            <QuotationForm />
           </div>
         </section>
 
@@ -634,6 +542,10 @@ function App() {
             >
               Tell Us About Your Project <span>↗</span>
             </a>
+          </div>
+
+          <div className="section-container">
+            <ContactForm />
           </div>
         </section>
       </main>

@@ -1,3 +1,4 @@
+
 import nodemailer from "nodemailer";
 
 const transporter = nodemailer.createTransport({
@@ -15,14 +16,19 @@ export async function sendInquiryNotification(
   message: string
 ): Promise<void> {
   if (!process.env.NOTIFICATION_EMAIL) {
-    console.warn("Notification email is not configured.");
-    return;
+    throw new Error("NOTIFICATION_EMAIL is not configured.");
+  }
+
+  if (!process.env.FROM_EMAIL) {
+    throw new Error("FROM_EMAIL is not configured.");
   }
 
   await transporter.sendMail({
     from: process.env.FROM_EMAIL,
     to: process.env.NOTIFICATION_EMAIL,
-    subject,
+    subject: `[LOQO] ${subject}`,
     text: message
   });
+
+  console.log("Email notification sent successfully.");
 }
